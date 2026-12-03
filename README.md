@@ -86,6 +86,20 @@ tests/                   回归语料（gzip）
 - 10 个模块（`enc`/`audioControl`/`translation`/`ai`/`websocket`/`httpserver`/`mathocr`/三个 CAD 控制）
   参数未收录，只能按模块文档人工核
 
+## 数据来源与许可
+
+代码是 MIT；`data/`、`tests/` 里的**数据**版权归原出处，本仓库只做互操作与测试用途：
+
+| 文件 | 来源 |
+| --- | --- |
+| `data/catalog.json` | [QuickerOrg/docs.getquicker.net](https://github.com/QuickerOrg/docs.getquicker.net) 的模块目录快照（2.x） |
+| `data/catalog-v1.json` | [PassWordE/QuickerModuleDoc](https://github.com/PassWordE/QuickerModuleDoc) 的 1.x 模块文档镜像 |
+| `data/v1-known-keys.json`、`data/v1-observed.json` | 由上述目录 + 动作库真实动作统计得出 |
+| `tests/real-actions.json.gz` | [getquicker.net](https://getquicker.net/Share) 动作库公开分享的 105 个动作快照 |
+| `tests/real-action-big.json.gz` | 动作库公开分享的一个 507 步 / 12 子程序的动作（仅回归用） |
+
+如果你是要移除其中某份快照的作者，开个 issue 即可。
+
 ## 版本
 
 见 `VERSION`。改校验规则或目录时，请同时跑 `check_corpus.py`（106/106）与 `validate.py --examples`。
