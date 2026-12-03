@@ -1,0 +1,31 @@
+{
+  "name": "quicker-action",
+  "version": "1.0.0",
+  "summary": "编写、校验并交付可导入 Quicker 的动作 JSON（1.x 与 2.x 双版本）",
+  "entrypoint": "SKILL.md",
+  "runtime": { "python": ">=3.8", "deps": "仅标准库" },
+  "data": {
+    "catalog-v1.json": "1.x 模块参数表（123 个模块，DocLite 镜像）",
+    "catalog.json": "2.x 模块参数表（176 个模块，官方快照）",
+    "v1-known-keys.json": "105 个真实动作里出现过的 key",
+    "v1-observed.json": "文档漏项、真实动作用过的参数与结构备注"
+  },
+  "scripts": {
+    "qk.py": "查目录 / 解释动作文件（categories/list/search/show/enum/diff/explain）",
+    "validate.py": "静态校验（默认 2.x，--v1 校 1.x）",
+    "check_corpus.py": "106 个真实动作回归",
+    "to_v1.py": "2.x 动作 → 1.x",
+    "v1schema.py": "1.x 结构构造器（ACTION/VARIABLE/STEP/SUBPROGRAM/CALL）",
+    "install.py": "安装到各 Agent 技能目录",
+    "build_bundle.py": "打包成可分发的 zip",
+    "paste_steps.ps1": "Windows：读写 quicker-action-steps 剪贴板格式"
+  },
+  "tests": ["tests/real-actions.json.gz", "tests/real-action-big.json.gz"],
+  "install": {
+    "dsh": "python3 scripts/install.py --target dsh",
+    "claude": "python3 scripts/install.py --target claude",
+    "cursor": "python3 scripts/install.py --target cursor",
+    "codex": "python3 scripts/install.py --target codex",
+    "project": "python3 scripts/install.py --target agents"
+  }
+}
